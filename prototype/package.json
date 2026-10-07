@@ -1,0 +1,22 @@
+{
+  "name": "mosquito-survivor-prototype",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "node tools/check.js && vite build --configLoader runner",
+    "preview": "vite preview",
+    "check": "node tools/check.js",
+    "smoke": "node tools/smoke.js",
+    "test": "node --test tests/audio.test.cjs tests/gameplay.test.cjs",
+    "sim": "node tools/sim.cjs",
+    "export:chars": "node tools/export_chars.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "8.21.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.6"
+  }
+}

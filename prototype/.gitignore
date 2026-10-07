@@ -1,0 +1,10 @@
+node_modules/
+dist/
+tools/smoke-shot.png
+tools/smoke-shot-battle.png
+tools/shots/
+tools/audio/prepared/
+tools/audio/sources/
+tools/audio/candidates/
+tools/audio/audition.html
+.*.tmpdir/

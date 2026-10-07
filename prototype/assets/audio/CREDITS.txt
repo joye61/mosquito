@@ -1,0 +1,178 @@
+音频素材来源与授权
+==================
+游戏音效除“敌人受击”一条外全部来自 Mixkit：https://mixkit.co/free-sound-effects/
+适用 Mixkit Sound Effects Free License：
+https://mixkit.co/license/#sfxFree
+许可允许免费用于商业与非商业游戏，可修改并结合进最终作品；
+不得把音效本身作为素材、工具、模板或源文件单独再分发，不得声称原创或注册权利管理服务。
+Mixkit 为来源平台，素材页未标注个人作者；以完整许可正文为准。
+
+敌人受击（enemy-hit）来自 Shapeforms Audio 的免费音效库（Hit and Punch Preview），
+适用其 Free Sounds Sample Library License Agreement：允许商业游戏使用并可修改处理，无需署名；
+不得单独再分发或售卖音效、不得制作音效库 / 采样包、不得用于训练生成式 AI。
+
+本项目对原始素材做了裁切、响度统一与淡入淡出，并与其他素材一起内联进 combat/bank.js，
+属于二次创作后的游戏内使用，而不是原样单独分发：
+- 原始音频与预处理 wav 只保存在 tools/audio/（sources/、prepared/），不放进 assets/，
+  因此不会被构建复制进 dist/ 对外分发；对外分享仓库时请不要带上这两个目录。
+- 预处理流程：tools/audio/manifest.json 描述每条素材的来源、授权、裁切与循环，
+  tools/prepare-audio.py 负责生成 bank.js 与本文件（单声道 44.1 kHz 16 位 PCM，仅去 30 Hz 以下直流 / 次声，
+  保留原素材音色，不做统一低频增厚；按 RMS 统一响度，
+  瞬态类素材受峰值上限约束并软限幅，短音效 3 ms 起音 / 最长 75 ms 释放，循环音效 40 ms 交叉淡化接缝）。
+- 复现：pip install imageio-ffmpeg 后执行 python tools\prepare-audio.py。游戏运行时不需要 Python 或 FFmpeg。
+本文件由脚本生成，请改 manifest.json 而不是手改这里。
+
+素材名 <- 平台 | 许可 | 原标题 | 作者 / 链接
+--------------------------------------------------
+ui-click <- Mixkit #1109 | Mixkit Sound Effects Free License | Select click | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/interface/
+    https://mixkit.co/free-sound-effects/download/1109/
+electric-arc <- Mixkit #2598 | Mixkit Sound Effects Free License | Futuristic electricity sparks | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/electricity/
+    https://mixkit.co/free-sound-effects/download/2598/
+electric-zap <- Mixkit #2595 | Mixkit Sound Effects Free License | Small electric glitch | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/electricity/
+    https://mixkit.co/free-sound-effects/download/2595/
+electric-hit <- Mixkit #2597 | Mixkit Sound Effects Free License | Static electric glitch | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/electricity/
+    https://mixkit.co/free-sound-effects/download/2597/
+spray-1 <- Mixkit #1890 | Mixkit Sound Effects Free License | Air freshener spray | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/spray/
+    https://mixkit.co/free-sound-effects/download/1890/
+spray-2 <- Mixkit #3215 | Mixkit Sound Effects Free License | Spray water or liquid | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/spray/
+    https://mixkit.co/free-sound-effects/download/3215/
+frog-spit-1 <- Mixkit #731 | Mixkit Sound Effects Free License | Cartoon bubble pop | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/bubble/
+    https://mixkit.co/free-sound-effects/download/731/
+frog-spit-2 <- Mixkit #3000 | Mixkit Sound Effects Free License | Liquid bubble | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/bubble/
+    https://mixkit.co/free-sound-effects/download/3000/
+wing-swish-1 <- Mixkit #2651 | Mixkit Sound Effects Free License | Flickering insect whoosh | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/whoosh/
+    https://mixkit.co/free-sound-effects/download/2651/
+wing-swish-2 <- Mixkit #1491 | Mixkit Sound Effects Free License | Arrow whoosh | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/whoosh/
+    https://mixkit.co/free-sound-effects/download/1491/
+fire-launch-1 <- Mixkit #1345 | Mixkit Sound Effects Free License | Short fire whoosh | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/fire/
+    https://mixkit.co/free-sound-effects/download/1345/
+fire-launch-2 <- Mixkit #1346 | Mixkit Sound Effects Free License | Soft woosh fire | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/fire/
+    https://mixkit.co/free-sound-effects/download/1346/
+fire-hit <- Mixkit #1349 | Mixkit Sound Effects Free License | Fast ignition fire | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/fire/
+    https://mixkit.co/free-sound-effects/download/1349/
+fire-loop <- Mixkit #1331 | Mixkit Sound Effects Free License | Big fire flame burning | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/fire/
+    https://mixkit.co/free-sound-effects/download/1331/
+wet-hit-1 <- Mixkit #2364 | Mixkit Sound Effects Free License | Hard pop click | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/water/
+    https://mixkit.co/free-sound-effects/download/2364/
+wet-hit-2 <- Mixkit #3192 | Mixkit Sound Effects Free License | Egg bubble pop | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/bubble/
+    https://mixkit.co/free-sound-effects/download/3192/
+body-hit-1 <- Mixkit #2072 | Mixkit Sound Effects Free License | Small hit in a game | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/2072/
+body-hit-2 <- Mixkit #2047 | Mixkit Sound Effects Free License | Martial arts fast punch | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/2047/
+enemy-hit <- Shapeforms Audio | Shapeforms Audio Free Sounds Sample Library License Agreement | Punch Squelch Heavy 05 | Shapeforms Audio
+    https://shapeforms.itch.io/shapeforms-audio-free-sfx
+hurt <- Mixkit #2055 | Mixkit Sound Effects Free License | Boxer getting hit | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/2055/
+explosion-1 <- Mixkit #2759 | Mixkit Sound Effects Free License | Arcade game explosion | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/explosion/
+    https://mixkit.co/free-sound-effects/download/2759/
+explosion-2 <- Mixkit #1699 | Mixkit Sound Effects Free License | Arcade game explosion | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/explosion/
+    https://mixkit.co/free-sound-effects/download/1699/
+mini-boom-1 <- Mixkit #1694 | Mixkit Sound Effects Free License | Short explosion | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/explosion/
+    https://mixkit.co/free-sound-effects/download/1694/
+mini-boom-2 <- Mixkit #2807 | Mixkit Sound Effects Free License | Vide game time bomb explosion | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/explosion/
+    https://mixkit.co/free-sound-effects/download/2807/
+bomb-launch-1 <- Mixkit #1670 | Mixkit Sound Effects Free License | Short laser gun shot | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/laser/
+    https://mixkit.co/free-sound-effects/download/1670/
+bomb-launch-2 <- Mixkit #1678 | Mixkit Sound Effects Free License | Laser cannon shot | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/laser/
+    https://mixkit.co/free-sound-effects/download/1678/
+ice-shatter-1 <- Mixkit #759 | Mixkit Sound Effects Free License | Glass break with hammer thud | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/glass/
+    https://mixkit.co/free-sound-effects/download/759/
+ice-shatter-2 <- Mixkit #2834 | Mixkit Sound Effects Free License | Dropping ice into a glass | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/glass/
+    https://mixkit.co/free-sound-effects/download/2834/
+footstep-1 <- Mixkit #1920 | Mixkit Sound Effects Free License | Grass step | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/footsteps/
+    https://mixkit.co/free-sound-effects/download/1920/
+footstep-2 <- Mixkit #1922 | Mixkit Sound Effects Free License | Heavy grass step | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/footsteps/
+    https://mixkit.co/free-sound-effects/download/1922/
+web-cast-1 <- Mixkit #1489 | Mixkit Sound Effects Free License | Air woosh | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/whoosh/
+    https://mixkit.co/free-sound-effects/download/1489/
+web-cast-2 <- Mixkit #2605 | Mixkit Sound Effects Free License | Quick air woosh | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/wind/
+    https://mixkit.co/free-sound-effects/download/2605/
+sonic-1 <- Mixkit #1490 | Mixkit Sound Effects Free License | Fast whoosh transition | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/whoosh/
+    https://mixkit.co/free-sound-effects/download/1490/
+sonic-2 <- Mixkit #2607 | Mixkit Sound Effects Free License | Fast air woosh | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/wind/
+    https://mixkit.co/free-sound-effects/download/2607/
+vortex-start <- Mixkit #1493 | Mixkit Sound Effects Free License | Swirling whoosh | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/whoosh/
+    https://mixkit.co/free-sound-effects/download/1493/
+vortex-end <- Mixkit #2608 | Mixkit Sound Effects Free License | Air zoom vacuum | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/wind/
+    https://mixkit.co/free-sound-effects/download/2608/
+vortex-loop <- Mixkit #2658 | Mixkit Sound Effects Free License | Wind blowing ambience | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/wind/
+    https://mixkit.co/free-sound-effects/download/2658/
+electric-burst <- Mixkit #2601 | Mixkit Sound Effects Free License | Electricity lightning blast | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/electricity/
+    https://mixkit.co/free-sound-effects/download/2601/
+ultimate-burst <- Mixkit #2599 | Mixkit Sound Effects Free License | Heavy electric shockwave impact | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/electricity/
+    https://mixkit.co/free-sound-effects/download/2599/
+thunder-body-1 <- Mixkit #1296 | Mixkit Sound Effects Free License | Thunder deep rumble | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/thunder/
+    https://mixkit.co/free-sound-effects/download/1296/
+thunder-body-2 <- Mixkit #1297 | Mixkit Sound Effects Free License | Big thunder rumble | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/thunder/
+    https://mixkit.co/free-sound-effects/download/1297/
+electric-loop <- Mixkit #2132 | Mixkit Sound Effects Free License | Low electricity humming | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/electricity/
+    https://mixkit.co/free-sound-effects/download/2132/
+pickup <- Mixkit #2069 | Mixkit Sound Effects Free License | Winning a coin, video game | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/2069/
+level-up <- Mixkit #2062 | Mixkit Sound Effects Free License | Game experience level increased | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/2062/
+wave-start <- Mixkit #253 | Mixkit Sound Effects Free License | Unlock game notification | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/253/
+warning <- Mixkit #1000 | Mixkit Sound Effects Free License | Retro game emergency alarm | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/alarm/
+    https://mixkit.co/free-sound-effects/download/1000/
+game-over <- Mixkit #2042 | Mixkit Sound Effects Free License | Player losing or failing | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/2042/
+kill-1 <- Mixkit #2361 | Mixkit Sound Effects Free License | Video game blood pop | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/game/
+    https://mixkit.co/free-sound-effects/download/2361/
+kill-2 <- Mixkit #3069 | Mixkit Sound Effects Free License | Game balloon or bubble pop | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/bubble/
+    https://mixkit.co/free-sound-effects/download/3069/
+kill-3 <- Mixkit #1124 | Mixkit Sound Effects Free License | Plastic bubble click | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/bubble/
+    https://mixkit.co/free-sound-effects/download/1124/
+kill-big <- Mixkit #263 | Mixkit Sound Effects Free License | Gore video game blood splash | Mixkit（素材页未标注个人作者）
+    https://mixkit.co/free-sound-effects/impact/
+    https://mixkit.co/free-sound-effects/download/263/
