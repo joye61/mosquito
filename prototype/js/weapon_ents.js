@@ -301,7 +301,7 @@ function frostNovaCanHit(n,e){
   return Math.abs(d-n.r)<band;
 }
 function frostNovaImpact(n,e){
-  hurtEnemy(e,n.s.dmg*(n.s.spike?n.s.spikeMul:1),false,true,{x:n.x,y:n.y,kind:'nova'});
+  hurtEnemy(e,n.s.dmg*(n.s.spike?n.s.spikeMul:1),false,true,{x:n.x,y:n.y,kind:'nova',frost:true});
   if(n.s.spike&&Math.random()<.35) spawnParticle(e.x,e.y,'#e1f5fe',2,110);
   e.slowT=Math.max(e.slowT,1.6); e.slow=Math.max(e.slow,n.s.slow);
   if(!e.king&&Math.random()<n.s.freeze){
@@ -326,7 +326,7 @@ function frostStrikeBurst(q,s){
   if(q.type==='breath'){
     const ex=q.x+Math.cos(q.ang)*q.len, ey=q.y+Math.sin(q.ang)*q.len;
     for(const e of [...enemies]) if(segDist(e.x,e.y,q.x,q.y,ex,ey)<q.width+e.r){
-      hurtEnemy(e,q.dmg,false,false,{x:q.x,y:q.y,kind:'frost'});
+      hurtEnemy(e,q.dmg,false,false,{x:q.x,y:q.y,kind:'frost',frost:true});
       e.slowT=Math.max(e.slowT,.6); e.slow=Math.max(e.slow,s.slow);
       if(!e.king&&Math.random()<(q.freeze||.2)) e.frozen=Math.max(e.frozen,s.freezeDur*.6);
       else if(e.king) e.frostHit=.3;
@@ -833,7 +833,7 @@ function updateFields(dt){
     f.dropT=(f.dropT||.24)-dt; f.pulseT=(f.pulseT||.36)-dt; f.arcT=(f.arcT||.3)-dt; f.bergT=(f.bergT||.4)-dt; f.rot=(f.rot||0)+dt*(f.mode==='night'?1.1:f.mode==='dragon'?1.7:.8);
     if(f.tick<=0){ f.tick=.25;
       for(const e of [...enemies]) if(Math.hypot(e.x-f.x,e.y-f.y)<f.r+e.r*.5){
-        hurtEnemy(e,f.dps*.25,false,false,{x:f.x,y:f.y,kind:'frost'}); e.slowT=Math.max(e.slowT,.5); e.slow=Math.max(e.slow,f.slow);
+        hurtEnemy(e,f.dps*.25,false,false,{x:f.x,y:f.y,kind:'frost',frost:true}); e.slowT=Math.max(e.slowT,.5); e.slow=Math.max(e.slow,f.slow);
         if((f.follow||f.mode==='night'||f.mode==='age')&&!e.king&&Math.random()<.08) e.frozen=Math.max(e.frozen,.8); } }
     if((f.mode==='glacier'||f.mode==='blizzard')&&f.dropT<=0){
       f.dropT=f.mode==='glacier'?.42:.22;

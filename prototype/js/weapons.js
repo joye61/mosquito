@@ -488,7 +488,7 @@ function aiFrost(w,dt,atk){
 let shattering=false;
 function frostBurstAt(x,y,R,dmg,freezeChance=.35,freezeDur=.8,playSound=true){
   for(const en of [...enemies]) if(Math.hypot(en.x-x,en.y-y)<R+en.r){
-    hurtEnemy(en,dmg,false,false,{x,y,kind:'frostShatter'});
+    hurtEnemy(en,dmg,false,false,{x,y,kind:'frostShatter',frost:true});
     if(!en.king&&Math.random()<freezeChance) en.frozen=Math.max(en.frozen,freezeDur);
     else if(en.king) en.frostHit=.35;
   }

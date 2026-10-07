@@ -48,6 +48,7 @@ function hurtEnemy(e, dmg, canCrit, showNum=true, source=null){
   let d=dmg, crit=false;
   if(e.ai&&e.ai.vuln) d*=1.4;
   if(e.frozen>0) d*=1.5;
+  else if(source&&source.frost&&e.king) d*=1.5;  /* 蚊王免疫冻结，但寒冰来源对蚊王保留 ×1.5（与校准木桩的冻结加成对齐） */
   if(e.dmgMark>0) d*=1.12+perkOverloadRank('dmg')*.03;
   if(perkHas('dmg',6)&&e.hp<e.maxhp*.3) d*=1.28+(perkHas('dmg',20)?.08:0)+perkOverloadRank('dmg')*.03;
   const critChance=S.crit+(e.critMark>0?.12:0);

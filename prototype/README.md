@@ -20,6 +20,7 @@
 | `npm run smoke` | 用本机 Chrome / Edge 无头打开页面：跑 10 秒游戏循环并留两张截图 |
 | `node tools/shot.mjs` | 视觉调试：无头浏览器执行一段脚本后截图，例如 `node tools/shot.mjs --out tools/shots/a.png --script "resetGame(1);"`；脚本里可直接用 `PV`（见 `tools/preview-helpers.js`）：`PV.reset` 开局、`PV.enemy` / `PV.king` 摆怪、`PV.zoom` 放大相机、`PV.clean` 隐藏 HUD、`PV.step` 推进逻辑 |
 | `npm run sim` | 无渲染平衡模拟，例如 `node tools/sim.cjs bots 60 3` |
+| `node tools/bossbench.cjs botstages` | 蚊王耗时基准：熟练机器人（走位 / 大招 / 拾取）实测每关蚊王的真实击杀耗时；`botweapons N` 测指定关卡 15 把武器的击杀耗时差，`stages` / `weapons` 为站桩纯输出口径，`realfight [起 止]` 是蚊王血量校准主口径（打完波次记录真实状态再实测击杀，对齐 BOSS_TIME 目标） |
 | `npm run export:chars` | 导出全部角色 4 倍图到根目录 `角色\`：主角 7 组动画逐帧（`角色\玩家\<动作>\`）、16 种蚊子各 2 帧（`角色\<蚊子名>\`）、虫卵与 8 位蚊王本体 + 茧（`角色\*.png`）；纯 Node 软件光栅化，无需浏览器，重跑会整体重建 `角色\` |
 
 ## 当前数值基线
@@ -34,7 +35,8 @@
 - **后期特效可读性**：普通武器绘制使用 `weaponVfxR / weaponVfxS / weaponVfxGlow`，大半径超过 64px 的部分只保留 38% 增长，视觉半径封顶约 150px、常规方块约 60px、光晕约 110px / alpha ≤0.2；真实攻击范围和预警轮廓不变。雷霆审判 84 道雷里只给 15 道完整特效，其余为短寿命细雷；武器大招 T9 主体缩到原来的约 50%~65%，按动态预算降细节。
 - **敌人成长**：`BAL = { hpBase:2, rampHp:0.22, hpGrow:1.11, stageHp:1.8, stageExp:1.25, dmgBase:1.6, rampDmg:0.085, dmgGrow:1.048, stageDmg:0.2, xpGrow:0.05, xpBase:0.16 }`；第 5 关后再叠终盘压力表，提高普通怪血量、伤害与同屏上限。
 - **波次节奏**：`WAVE = { capBase:100, capPerWave:26, capMax:600, budgetBase:0.44, budgetPerWave:0.075, openingBurst:0.23, tideShare:0.52, finalMul:1.42, breakT:5.5, heal:0.12 }`，终盘同屏上限仍锁在 `640` 以内。
-- **蚊王公式**：HP 不再手填，而是由 `BOSS_NOMINAL_DPS × BOSS_TIME × 机制系数` 生成；当前 `BOSS_TIME = [45,56,66,78,90,102,112,120]`，基础伤害 `BOSS_DMG = [21,31,47,65,117,156,188,221]`。
+- **蚊王公式**：HP 不再手填，而是由 `BOSS_NOMINAL_DPS × BOSS_TIME × 机制系数` 生成；当前 `BOSS_NOMINAL_DPS = [525,1700,1650,3000,23000,45000,136000,90000]`、`BOSS_TIME = [45,56,66,78,90,102,112,120]`，基础伤害 `BOSS_DMG = [21,31,47,65,117,156,188,221]`。名义 DPS 按真实击杀基准逐关校准（`node tools/bossbench.cjs realfight`），各关实测击杀时长对齐 BOSS_TIME 目标；血量沿关卡严格递增（每关 ≥ ×1.1），第 8 关保留相对宽裕的血量维持终局史诗感。
+- **寒冰对蚊王**：蚊王免疫冻结 / 冰壳 / 碎冰链，但寒冰来源的伤害对蚊王保留 ×1.5（与校准木桩吃满冻结加成的口径一致），寒冰命中蚊王仍施加减速。
 - **模拟工具**：`node tools/sim.cjs one <bot> <秒> <起始关> <武器> <seed>` 跑完整单局，`prog` 记录成长，`bench / calib` 使用 18 个采样等级（Lv1…Lv70）把每把武器对齐「预算曲线 × RISK_SHARE 风险系数」后校准 `WEAPON_K`（近身 / 短射程武器目标高于预算、全屏追踪与控场武器低于预算，各武器 9 段系数见 GDD 4.9.2）；受限环境（沙箱）下加 `INPROC=1` 环境变量走进程内测量。
 
 **不要直接双击 `index.html`。** 页面加载的是 ES 模块，音频也要走 HTTP 取回，
@@ -57,7 +59,7 @@ node tools/smoke.js http://127.0.0.1:5173/      # 测开发服务器
 | `js/` | 游戏逻辑与方块风渲染，29 个经典脚本（`'use strict'` + 全局变量），保持文档一直引用的路径 |
 | `assets/` | 仅音频；游戏启动时由 Web Audio 一次性解码；音效数据仓库 `assets/audio/combat/bank.js` 包含全部游戏音效，会被内联进构建产物；`assets/audio/CREDITS.txt` 记录素材来源 |
 | `tests/` | Node 回归测试 |
-| `tools/` | `check.js` 静态检查、`smoke.js` 浏览器冒烟、`shot.mjs` 视觉调试截图、`sim.cjs` 平衡模拟、`export_chars.mjs` 角色 4 倍图导出、`prepare-audio.py` 音频预处理、`audio/` 音效原始素材与清单（不进构建产物） |
+| `tools/` | `check.js` 静态检查、`smoke.js` 浏览器冒烟、`shot.mjs` 视觉调试截图、`sim.cjs` 平衡模拟、`bossbench.cjs` 蚊王耗时基准、`export_chars.mjs` 角色 4 倍图导出、`prepare-audio.py` 音频预处理、`audio/` 音效原始素材与清单（不进构建产物） |
 | `dist/` | 构建产物（已忽略，可随时删除重建） |
 
 ## 为什么 `js/` 还是经典脚本

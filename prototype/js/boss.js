@@ -11,9 +11,12 @@ const MUTANT_FORMS = [
   { id:'storm', name:'雷之形态', color:'#ffe066', abils:['smite','thunderstorm','tornado','holycross','crossfire','rotor'] },
 ];
 /* 蚊王血量按“名义单体 DPS × 目标时长”生成：
-   - DPS 不是写死血量，而是用 skilled 机器人在该关 boss 入口附近的实测 / single 基准回填；
-   - 目标时长从第 1 关 45 秒爬到第 8 关 120 秒；
-   - 重生、分身、召唤型蚊王再乘额外系数，避免后期质变后被几秒蒸发。 */
+   - DPS 不是写死血量，而是用 skilled 机器人实测回填：逐关跑完波次、记录进入蚊王战时的真实状态，再实测击杀耗时；
+   - 目标时长从第 1 关 45 秒爬到第 8 关 120 秒（BOSS_TIME 为设计目标，名义 DPS 按“实测耗时 ≈ 目标时长”逐关校准）；
+   - 重生、分身、召唤型蚊王再乘额外系数，避免后期质变后被几秒蒸发。
+   校准依据见 tools/bossbench.cjs 的 realfight 模式：旧曲线普遍偏高（早期关卡实测 4~6 倍于目标），逐关缩放后
+   前中期约 ×0.16~0.48、后期约 ×0.3~0.6，各关实测击杀时长回到 BOSS_TIME 目标附近；第 8 关保留相对宽裕的血量
+   （终局 Boss 的史诗感 + 机器人数值在该战不代表性）。 */
 const BOSS_TIME = [45,56,66,78,90,102,112,120];
 const BOSS_DMG = [21,31,47,65,117,156,188,221];
 /* 蚊王技能的范围系数：落点 / 毒池 / 光环的半径统一放大，弹幕与光束铺得更满 */
@@ -22,7 +25,7 @@ const BOSS_AREA = 1.18;
 const BOSS_SCALE = .4;
 const BOSS_SHOT_CAP = 560;
 const BOSS_HP_TUNE = [1.05,1.08,1.1,1.13,1.16,1.2,1.24,1.28];
-const BOSS_NOMINAL_DPS = [1000,9000,18000,20000,110000,220000,350000,520000];
+const BOSS_NOMINAL_DPS = [525,1700,1650,3000,23000,45000,136000,90000];
 function nominalBossDps(stage){
   return BOSS_NOMINAL_DPS[Math.min(stage-1,BOSS_NOMINAL_DPS.length-1)];
 }
