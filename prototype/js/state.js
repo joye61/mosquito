@@ -5,6 +5,14 @@ let W=0, H=0, DPR=1;
 let app=null;
 const view = { x:0, y:0 };
 function resize(){
+  /* 独立客户端可提供等比显示的逻辑视口；桌面继续直接使用窗口尺寸。 */
+  const layout=window.GAME_PRESENTATION?.viewport?.();
+  if(layout){
+    W=layout.width; H=layout.height; DPR=layout.resolution;
+    if(app&&app.renderer){ app.renderer.resolution=DPR; app.renderer.resize(W,H); }
+    canvas.style.width=layout.cssWidth+'px'; canvas.style.height=layout.cssHeight+'px';
+    followPlayer(); return;
+  }
   DPR=Math.min(window.devicePixelRatio||1,2);
   W=window.innerWidth; H=window.innerHeight;
   canvas.style.width=W+'px'; canvas.style.height=H+'px';
@@ -56,7 +64,7 @@ const player = { atkT:99, atkAng:0, atkId:'', x:0, y:0, r:14, hp:100, maxhp:100,
 const S = { damage:1, attackSpeed:1, moveSpeed:1, crit:.05, critMult:1.5, pickup:48, lifesteal:0, aoe:1,
   count:0, drawDur:3, drawBonus:.25, burstMul:1, burstCdMul:1, burstBonus:1, burstTwice:false, armor:0, graceBonus:0, armorShock:false, regen:PLAYER.regen, dashCd:PLAYER.dash.cd, ultRate:1, ultFast:false, ultStorm:false, xpMul:1, perks:{} };
 
-/* 携带的武器（最多 3 把，每把有自己的等级与能量）；game.equip 为当前在手的一把 */
+/* 仅携带一把武器，保留数组与 game.equip 接口供武器系统使用；武器无能量限制。 */
 let ownedWeapons=[], wcd={};
 let enemies=[], orbs=[], particles=[], blood=[], dmgTexts=[], bolts=[], projectiles=[], rings=[], pickups=[];
 let chains=[], bossShots=[], hazards=[], zones=[];
@@ -93,7 +101,7 @@ function storageNotice(message,error){
   const el=document.getElementById('storageStatus');
   el.textContent=message; el.hidden=false;
 }
-const RECORD_KEY='mz_records_stages';
+const RECORD_KEY=window.GAME_PRESENTATION?.recordKey||'mz_records_stages';
 function readRecords(){
   try{
     const raw=localStorage.getItem(RECORD_KEY);

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101d24">
+  <meta name="description" content="蚊子滚开的独立手机原型：左手走位，右手清屏，挑战八位蚊王。">
+  <title>蚊子滚开 · 移动版</title>
+</head>
+<body>
+  <main id="playShell" aria-label="蚊子滚开移动版">
+    <header id="hud" class="hidden">
+      <div class="hud-heading"><div><span class="eyebrow">灭蚊行动</span><b id="phaseText">第 1 关 · 卧室</b></div><div class="hud-tools"><button id="mapBtn" class="icon-button" type="button" aria-label="暂停并查看地图">⌖</button><button id="pauseBtn" class="icon-button" type="button" aria-label="暂停游戏">Ⅱ</button></div></div>
+      <div class="health-row"><div id="lvBadge" class="level-badge"><small>LV</small><b id="lvNum">1</b></div><div class="health-main"><div class="bar hp" id="hpBar"><u id="hpGhost"></u><i id="hpFill"></i><b id="hpText">100 / 100</b></div><div class="xp-track" aria-label="升级进度"><i id="xpFill"></i></div></div><div class="kill-stat"><b id="killText">0</b><small>击杀</small></div></div>
+      <div class="progress-row"><span id="timeText">波次战</span><div id="stageBar"><i id="stageFill"></i></div><span id="runTime">0:00</span></div>
+    </header>
+    <section id="battlefield" aria-label="战斗区域，角色自动攻击">
+      <canvas id="game" aria-label="游戏画面"></canvas>
+      <div id="bossBar" class="hidden"><div class="boss-line"><b id="bossName"></b><span id="bossTip"></span></div><div class="boss-track"><i id="bossFill"></i></div></div>
+      <button id="battleBuffs" class="battle-buffs hidden" type="button" aria-label="暂停查看限时增益"><span id="buffRow"></span></button>
+      <div id="banner" aria-live="polite"><b id="bannerT"></b><span id="bannerS"></span></div>
+      <div id="bossCard"><small id="bcNo"></small><b id="bcName"></b><strong id="bcEpi"></strong><span id="bcTip"></span></div>
+      <div id="lockText" class="hidden"></div>
+      <div id="ctrlHint" class="hidden">左手拖动摇杆 · 自动攻击<br>右手点击技能，边走边清蚊</div>
+      <button id="hint" class="hidden" type="button" aria-label="暂停查看地上宝箱说明"></button>
+    </section>
+    <footer id="controls" aria-label="触屏操作区">
+      <div class="loadout-strip"><button id="weaponBar" type="button" aria-label="暂停查看当前武器与角色属性"></button><button id="buffSummary" type="button" aria-label="暂停查看永久强化与限时增益">增益 <span id="buffCount">0</span> ›</button></div>
+      <div class="control-row"><div class="joystick-area"><div id="joyPad" role="group" aria-label="移动摇杆，拖动控制方向"><i class="joy-axis x"></i><i class="joy-axis y"></i><div id="joyStick"><span>✥</span></div></div><span class="control-label">拖动走位</span></div><div id="actBtns"><button id="btnWUlt" class="skill weapon-skill dim" type="button" aria-label="武器大招"><i id="wultMask"></i><span id="wultIco" class="ico" data-ico="block" data-px="36"></span><b>武器大招</b><small id="wultText">30 秒</small></button><button id="btnUlt" class="skill thunder-skill dim" type="button" aria-label="雷霆审判"><span class="ico" data-ico="bolt" data-px="36"></span><b>雷霆审判</b><small id="ultText">雷能 0%</small><div id="ultBar"><i id="ultFill"></i></div></button><button id="btnDash" class="skill dash-skill" type="button" aria-label="冲刺"><span class="ico" data-ico="dash" data-px="40"></span><b>冲刺</b><div id="dashRow"><span class="dp"><i></i></span><span class="dp"><i></i></span><span class="dp"><i></i></span></div><span id="dashCnt" class="skill-count">3</span></button></div></div>
+    </footer>
+  </main>
+
+  <section id="startScreen" class="screen" aria-label="开始界面">
+    <div class="menu-wrap"><header class="menu-heading"><span class="brand-stamp"><i></i> 随身灭蚊行动</span><button id="menuSettingsBtn" class="icon-button" type="button" aria-label="音效与画面设置">⚙</button></header>
+      <div class="hero"><div class="hero-art" aria-hidden="true"><i class="hero-orbit"></i><span class="ico" data-ico="bug" data-px="112"></span><span class="hero-cross one">+</span><span class="hero-cross two">+</span><span class="hero-tag">目标已锁定</span></div><div class="hero-copy"><p class="eyebrow">今晚，你来清场</p><h1>蚊子<span>滚开</span><i>！</i></h1><p class="hero-sub">左手走位，右手清屏。<br>把这个夏夜，打个痛快。</p></div></div>
+      <div class="menu-stats"><span><b>08</b> 关卡蚊王</span><span><b>15</b> 起手武器</span><span><b>09</b> 武器形态</span></div>
+      <div id="modePick" class="mode-picker" role="group" aria-label="游戏模式"></div>
+      <div class="selection-stack"><button id="stageSelectBtn" class="selection-card" type="button"><span class="selection-mark">01</span><span class="selection-content"><small id="stageTitle">出发地点</small><strong id="selectedStage"></strong><span id="selectedStageSub"></span></span><span class="chevron">›</span></button><button id="weaponSelectBtn" class="selection-card" type="button"><span id="selectedWeaponIcon" class="selection-mark"></span><span class="selection-content"><small>起手装备</small><strong id="selectedWeapon"></strong><span id="selectedWeaponSub"></span></span><span class="chevron">›</span></button></div>
+      <p id="modeHelp" class="mode-help"></p><button id="startBtn" class="primary-button" type="button" disabled>引擎加载中…</button>
+      <div class="menu-footer"><button id="guideBtn" class="text-button" type="button">第一次来？查看玩法与操作 ↗</button><p id="bestMenu"></p><span class="edition-mark">移动版 · 自动攻击 / 双手操作</span></div>
+    </div>
+  </section>
+
+  <section id="gameover" class="screen hidden" aria-label="本局结算"><div class="result-wrap"><span class="eyebrow">本次灭蚊行动</span><h1 id="goTitle"></h1><div class="score-label">最终得分</div><div id="finalScore">0</div><div id="bestText"></div><div id="finalTiles" class="result-tiles"></div><div id="finalWeapons"></div><p id="finalReport"></p><button id="restartBtn" class="primary-button" type="button">再来一局</button><button id="menuBtn" class="secondary-button" type="button">返回菜单 · 重新选装</button></div></section>
+
+  <div id="sheetOverlay" class="sheet-overlay hidden"><section id="mobileSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"><div class="sheet-handle" aria-hidden="true"></div><header class="sheet-header"><div><span id="sheetEyebrow" class="eyebrow">行动准备</span><h2 id="sheetTitle">详情</h2></div><button id="sheetClose" class="icon-button" type="button" aria-label="关闭详情">×</button></header><div id="sheetScroll" class="sheet-scroll">
+      <section id="panel-stage" class="sheet-panel hidden"><p class="sheet-intro" id="stagePanelHelp"></p><div id="stagePick" class="stage-grid" role="group" aria-label="选择关卡或蚊王"></div></section>
+      <section id="panel-weapon" class="sheet-panel hidden"><p class="sheet-intro">选择一把起手武器。战斗中拾取新武器宝箱会立即替换当前武器。</p><div id="weaponPick" class="weapon-grid" role="group" aria-label="选择起手武器"></div><div id="weaponPreview" class="detail-card"></div><button id="weaponConfirm" class="primary-button" type="button">使用这把武器</button></section>
+      <section id="panel-pause" class="sheet-panel hidden"><p id="pauseReason" class="sheet-intro">休息一下，战场已经暂停。</p><div id="pauseSnapshot" class="detail-card"></div><div class="pause-grid"><button type="button" data-panel="stats">人物与武器 <span>属性 / 形态 ›</span></button><button type="button" data-panel="perks">增益详情 <span>永久 / 限时 ›</span></button><button type="button" data-panel="map">战术地图 <span>位置 / 机关 ›</span></button><button type="button" data-panel="chests">地上宝箱 <span>内容 / 距离 ›</span></button><button type="button" data-panel="guide">玩法与操作 <span>触控 / 技能 ›</span></button><button type="button" data-panel="settings">设置 <span>音效 / 震屏 ›</span></button></div><button id="resumeBtn" class="primary-button" type="button">继续战斗</button><button id="quitBtn" class="text-button danger" type="button">结束本局，返回菜单</button></section>
+      <section id="panel-stats" class="sheet-panel hidden"><div id="statsDetail"></div></section>
+      <section id="panel-perks" class="sheet-panel hidden"><div id="buffDetail"></div><div id="perkList"></div></section>
+      <section id="panel-map" class="sheet-panel hidden"><div class="map-heading"><b id="mapLocation"></b><span id="mapScope"></span></div><canvas id="tacticalMap" width="600" height="600" aria-label="战术地图"></canvas><div class="map-legend"><span><i class="player-dot"></i>你的位置</span><span><i class="chest-dot"></i>宝箱</span><span><i class="lamp-dot"></i>灭蚊灯</span><span><i class="fan-dot"></i>风扇</span></div><p class="sheet-intro">在机关蓝色控制圈内停留 1 秒，即可启动机关。地图只显示已经探索到的机关。</p><div id="mapDetail" class="detail-card"></div></section>
+      <section id="panel-chests" class="sheet-panel hidden"><p class="notice">先看清，再走过去拾取。这里只展示宝箱内容，碰到一箱即选定，同组其他宝箱消失。</p><div id="chestList"></div></section>
+      <section id="panel-guide" class="sheet-panel hidden"><div id="guideContent"></div></section>
+      <section id="panel-settings" class="sheet-panel hidden"><p class="sheet-intro">音量和震屏偏好会保存在当前浏览器。</p><div id="soundControls" class="settings-controls"><button id="soundToggle" class="secondary-button" type="button" aria-pressed="true">音效：开启</button><label for="soundVolume">音效音量</label><input id="soundVolume" type="range" min="0" max="100" value="55"><button id="shakeToggle" class="secondary-button" type="button" aria-pressed="true">震屏：适中</button></div></section>
+      <section id="panel-confirm" class="sheet-panel hidden"><div class="confirm-art">↩</div><h3>结束这次行动？</h3><p class="sheet-intro">本局进度不会保存，也不会计入结算记录。你可以回到菜单重新选择关卡与武器。</p><button id="cancelQuit" class="primary-button" type="button">留在战场</button><button id="confirmQuit" class="secondary-button danger" type="button">结束本局并返回菜单</button></section>
+    </div><footer id="sheetBattleFooter" class="sheet-footer hidden"><button id="backToPause" class="text-button" type="button">‹ 暂停菜单</button><button id="sheetResume" class="secondary-button" type="button">继续战斗</button></footer></section></div>
+  <aside id="systemNotices" aria-label="运行状态"><div class="system-notice"><div id="soundStatus" role="status" hidden></div><button type="button" data-dismiss="soundStatus" aria-label="关闭音效提示">×</button></div><div class="system-notice"><div id="storageStatus" role="status" hidden></div><button type="button" data-dismiss="storageStatus" aria-label="关闭存储提示">×</button></div></aside>
+  <div id="errbox" role="alert" hidden></div>
+  <script>
+    window.addEventListener('error',function(event){ var box=document.getElementById('errbox'); if(box){box.hidden=false;box.textContent='运行异常：'+(event.message||'资源加载失败');} });
+    window.__COMBAT_AUDIO_READY__=new Promise(function(resolve){
+      var done=false; var finish=function(reason){if(done)return;done=true;if(reason)console.warn('音效仓库加载失败：'+reason);resolve();};
+      var script=document.createElement('script');script.src='assets/audio/combat/bank.js';script.onload=function(){finish();};script.onerror=function(){finish(script.src);};setTimeout(function(){finish('等待超时');},15000);document.head.appendChild(script);
+    });
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -469,7 +469,7 @@ function drawScreen(){
   }
   if(game.phase==='warning') drawWarning(l,g);
   if(game.arena) drawArena(l,g);
-  else{
+  else if(!window.GAME_PRESENTATION?.hideMinimap){
     /* 外框右缘距屏幕 12px、下缘距屏幕 46px，与左下角图标区（left:12px / bottom:46px）左右对称、底边齐平 */
     const size=Math.min(112,W*.2,H*.22),x=W-size-17,y=H-size-51;
     f.rect(x-5,y-5,size+10,size+10).fill({color:'#07101e',alpha:.8}).stroke({color:'#759eaf',width:2,alpha:.7});
@@ -497,7 +497,7 @@ function drawScreen(){
     const ax=cx+dx*k,ay=cy+dy*k,a=Math.atan2(dy,dx),pulse=.55+.45*Math.sin(FX.t*14);
     for(let i=0;i<3;i++){ const o=-i*13; blockArrow(l,ax+Math.cos(a)*o,ay+Math.sin(a)*o,a,10,0xff4d4d,(.85-i*.22)*pulse,'fire'); }
   }
-  if(joy.active){
+  if(joy.active&&!window.GAME_PRESENTATION?.domJoystick){
     penMat(g,'stone');
     circle(g,joy.ox,joy.oy,60,'#ffffff',.15); circle(g,joy.ox,joy.oy,60,'#ffffff',.5,6);
     blk(l,joy.ox+joy.dx,joy.oy+joy.dy,34,0x4fd1ff,.7,'glass');
